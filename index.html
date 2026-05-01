@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VocalLab - Phase 1 MVP</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-lucide="mic" class="logo-icon"></i>
+                <span>VocalLab</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active"><i data-lucide="home"></i></a>
+                <a href="#" class="nav-item"><i data-lucide="music"></i></a>
+                <a href="#" class="nav-item"><i data-lucide="cloud"></i></a>
+                <a href="#" class="nav-item"><i data-lucide="bar-chart-2"></i></a>
+                <a href="#" class="nav-item"><i data-lucide="settings"></i></a>
+            </nav>
+            <div class="sidebar-footer">
+                <i data-lucide="log-out"></i>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-container">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Find exercises, songs, guidance...">
+                </div>
+                <div class="user-actions">
+                    <i data-lucide="bell"></i>
+                    <i data-lucide="settings"></i>
+                    <div class="profile-pic">
+                        <img src="https://i.pravatar.cc/150?u=vocal" alt="Profile">
+                        <span class="status-indicator"></span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-scroll">
+                <div class="session-header">
+                    <div class="session-title-group">
+                        <i data-lucide="rotate-ccw" class="refresh-icon"></i>
+                        <div>
+                            <h1>New Recording Session</h1>
+                            <p>Song: "Blinding Lights" — Week 4 Practice</p>
+                        </div>
+                    </div>
+                    <div class="session-controls">
+                        <div class="gain-control">
+                            <span class="label">INPUT GAIN</span>
+                            <div class="gain-meter">
+                                <div class="meter-fill" style="width: 40%;"></div>
+                            </div>
+                            <span class="label">SILENT</span>
+                        </div>
+                        <button class="btn-clear">Signal Clear</button>
+                    </div>
+                </div>
+
+                <div class="main-layout">
+                    <div class="recording-section">
+                        <div class="recorder-card">
+                            <div class="record-button-container">
+                                <button id="recordBtn" class="record-btn">
+                                    <i data-lucide="mic" id="micIcon"></i>
+                                </button>
+                                <h2 id="statusText">Ready to Sing?</h2>
+                                <p id="subStatusText">Tap the mic to start your session</p>
+                            </div>
+                            <div class="visualizer-container">
+                                <canvas id="waveform"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="analysis-section">
+                            <div class="section-header">
+                                <h3><i data-lucide="trending-up"></i> Pitch Accuracy Analysis</h3>
+                                <div class="chart-legend">
+                                    <span class="legend-item"><span class="dot target"></span> Target</span>
+                                    <span class="legend-item"><span class="dot performance"></span> Your Performance</span>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="pitchChart"></canvas>
+                            </div>
+                            
+                            <div id="feedbackAlert" class="feedback-alert hidden">
+                                <div class="alert-icon">
+                                    <i data-lucide="alert-circle"></i>
+                                </div>
+                                <div class="alert-content">
+                                    <h4 id="alertTitle">Pitch Deviation Detected</h4>
+                                    <p id="alertDescription">Analyzing your performance...</p>
+                                </div>
+                            </div>
+
+                            <div class="action-buttons">
+                                <button class="btn-secondary"><i data-lucide="rotate-ccw"></i> Replay Take</button>
+                                <button class="btn-secondary"><i data-lucide="download"></i> Download Audio</button>
+                                <button class="btn-secondary"><i data-lucide="sliders"></i> Mixer View</button>
+                                <button class="btn-primary"><i data-lucide="sparkles"></i> Get AI Voice Feedback</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="feedback-sidebar">
+                        <div class="feedback-header">
+                            <h3><i data-lucide="layout"></i> AI Coach Feedback</h3>
+                            <span class="score">---</span>
+                        </div>
+                        
+                        <div class="mic-settings">
+                            <h4><i data-lucide="sliders-horizontal"></i> Mic Settings</h4>
+                            <div class="setting-item">
+                                <div class="setting-label">
+                                    <span>Sensitivity</span>
+                                    <span>85%</span>
+                                </div>
+                                <input type="range" min="0" max="100" value="85">
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-label">
+                                    <span>Noise Gate</span>
+                                    <span>-40dB</span>
+                                </div>
+                                <input type="range" min="-100" max="0" value="-40">
+                            </div>
+                            <button class="btn-outline">Auto-Tune: Medium</button>
+                        </div>
+
+                        <div class="pro-tips">
+                            <h4><i data-lucide="info"></i> Pro Tips</h4>
+                            <ul>
+                                <li>
+                                    <i data-lucide="trending-up"></i>
+                                    <span>Stand 6 inches from the mic for the best vocal clarity.</span>
+                                </li>
+                                <li>
+                                    <i data-lucide="mic-2"></i>
+                                    <span>Record in a quiet room to minimize background artifacts.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div id="feedbackList" class="feedback-list">
+                            <!-- Feedback items will be injected here -->
+                        </div>
+                    </aside>
+                </div>
+            </div>
+
+            <footer class="bottom-bar">
+                <p>© 2024 VocalLab. Professional AI Vocal Coaching.</p>
+                <div class="footer-links">
+                    <a href="#">Support</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Privacy</a>
+                    <span>v1.2.0-stable</span>
+                </div>
+                <button class="btn-practice">Practice Suggested</button>
+            </footer>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
